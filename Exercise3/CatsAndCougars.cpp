@@ -1,49 +1,71 @@
+
 #include "CatsAndCougars.h"
 
-/*
-TODO: the constructor should call the reset function.
-The reset function will set both the cats and cougars
-class member variables to 0.
-*/
+/**
+ * @brief Creates a new CatsAndCougars object.
+ */
 CatsAndCougars::CatsAndCougars()
 {
-    
+    reset();
 }
 
-/*
-TODO: the getCats getter/accessor function only returns
-the value of the cats class member variable.
-*/
+/**
+ * @brief Gets the number of cats.
+ * @return The current cat count.
+ */
 int CatsAndCougars::getCats()
 {
-	return 0;
+    return cats;
 }
 
-/*
-TODO: the getCougars getter/accessor function only returns
-the value of the cougars class member variable.
-*/
+/**
+ * @brief Gets the number of cougars.
+ * @return The current cougar count.
+ */
 int CatsAndCougars::getCougars()
 {
-    return 0;
+    return cougars;
 }
 
-/*
-TODO: the count function will implement the logic to count
-cats and cougars. Ensure the reset function is called first.
-By callin the reset function, the count function ensures
-the cats and cougars class member variables are reset to 0.
-*/
+/**
+ * @brief Counts cats and cougars for the player's guess.
+ * @param lword The hidden word.
+ * @param rword The player's guess.
+ * @return Nothing.
+ */
 void CatsAndCougars::count(string lword, string rword)
 {
+    // Reset the counters before checking a new guess.
+    reset();
 
+    for (int i = 0; i < static_cast<int>(lword.length()); i++)
+    {
+        if (lword[i] == rword[i])
+        {
+            // Correct letter in the correct position.
+            cats++;
+        }
+        else
+        {
+            // Check if the letter appears in another position.
+            for (int j = 0; j < static_cast<int>(lword.length()); j++)
+            {
+                if (rword[i] == lword[j])
+                {
+                    cougars++;
+                    break;
+                }
+            }
+        }
+    }
 }
 
-/*
-TODO: The reset function should only set the cats and cougars
-class member variables to 0.
-*/
+/**
+ * @brief Resets the cat and cougar counters.
+ * @return Nothing.
+ */
 void CatsAndCougars::reset()
 {
-
+    cats = 0;
+    cougars = 0;
 }
