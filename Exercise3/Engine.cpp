@@ -17,7 +17,8 @@ Engine::~Engine()
 
 void Engine::play()
 {
-	// TODO: call the Instructions static print function
+	// show game instructions
+	Instructions::print();
 
 	do
 	{
@@ -29,15 +30,18 @@ void Engine::play()
 		{
 			string playerGuess = getPlayerGuess(currentRound);
 
-			/*
-			TODO: determine if the player won by calling the didPlayerWin function
-
-			If the player did win, output the winning message by calling the
-			playerWins function. Then set the winner boolean to true and break the loop.
-			
-			If the player did not win, call the incorrectGuess function and increment the
-			currentRound variable.
-			*/
+			// see if they got the word right
+			if (didPlayerWin(hiddenWord, playerGuess))
+			{
+				playerWins();
+				winner = true;
+				break;
+			}
+			else
+			{
+				incorrectGuess(hiddenWord, playerGuess);
+				currentRound++;
+			}
 		}
 
 		/*
