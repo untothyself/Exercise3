@@ -44,10 +44,11 @@ void Engine::play()
 			}
 		}
 
-		/*
-		TODO: interrogate the winner bool variable. If the player is not a winner, call
-		the playerLoses function to output the losing message.
-		*/
+		// if they ran out of tries, show the lose message
+		if (!winner)
+		{
+			playerLoses();
+		}
 
 	} while (playAgain());
 }
@@ -63,7 +64,7 @@ bool Engine::playAgain()
 
 void Engine::invalidPlayerGuess()
 {
-	cout << "Each guess must be an isogram " << WORD_LEN <<  " letters in length.Please try again." << endl;
+	cout << "Each guess must be an isogram " << WORD_LEN << " letters in length. Please try again." << endl;
 }
 
 string Engine::getPlayerGuess(int currentRound)
