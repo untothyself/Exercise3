@@ -7,12 +7,16 @@ Engine::Engine()
 	wordGenerator = new WordGenerator(IS_DEBUG);
 }
 
-/*
-TODO: deallocate any pointers used by this class
-*/
+// clean up pointers
 Engine::~Engine()
 {
+	delete catsAndCougars;
+	delete validation;
+	delete wordGenerator;
 
+	catsAndCougars = nullptr;
+	validation = nullptr;
+	wordGenerator = nullptr;
 }
 
 void Engine::play()
