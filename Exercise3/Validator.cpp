@@ -15,6 +15,12 @@ bool Validator::isIsogram(string word)
 
 	for (int index = 0; index < word.length(); index++)
 	{
+		// only allow letters
+		if (!isalpha(word.at(index)))
+		{
+			return false;
+		}
+
 		// case insensitive comparison is needed
 		char letter = tolower(word.at(index));
 
